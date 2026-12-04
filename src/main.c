@@ -2,6 +2,11 @@
 
 #include "operations.h"
 
+static void afficher_resultat(const char *operation, double resultat)
+{
+    printf("  %-18s : %10.2f\n", operation, resultat);
+}
+
 int main(void)
 {
     double a;
@@ -14,13 +19,14 @@ int main(void)
         return 1;
     }
 
-    printf("Addition : %.2f\n", addition(a, b));
-    printf("Soustraction : %.2f\n", soustraction(a, b));
-    printf("Multiplication : %.2f\n", multiplication(a, b));
-    printf("Puissance : %.2f\n", puissance(a, b));
+    printf("\nRésultats pour %.2f et %.2f :\n", a, b);
+    afficher_resultat("Addition", addition(a, b));
+    afficher_resultat("Soustraction", soustraction(a, b));
+    afficher_resultat("Multiplication", multiplication(a, b));
+    afficher_resultat("Puissance", puissance(a, b));
 
     if (division(a, b, &resultat_division)) {
-        printf("Division : %.2f\n", resultat_division);
+        afficher_resultat("Division", resultat_division);
     } else {
         fprintf(stderr, "Division impossible : division par zéro.\n");
         return 1;
