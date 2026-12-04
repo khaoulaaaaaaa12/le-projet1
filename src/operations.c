@@ -1,5 +1,6 @@
 #include "operations.h"
 
+#include <math.h>
 #include <stddef.h>
 
 double addition(double a, double b)
@@ -25,4 +26,9 @@ bool division(double a, double b, double *resultat)
 
     *resultat = a / b;
     return true;
+}
+
+double puissance(double base, double exposant)
+{
+    return pow(base, exposant);
 }

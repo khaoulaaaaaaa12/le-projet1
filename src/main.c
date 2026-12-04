@@ -17,6 +17,7 @@ int main(void)
     printf("Addition : %.2f\n", addition(a, b));
     printf("Soustraction : %.2f\n", soustraction(a, b));
     printf("Multiplication : %.2f\n", multiplication(a, b));
+    printf("Puissance : %.2f\n", puissance(a, b));
 
     if (division(a, b, &resultat_division)) {
         printf("Division : %.2f\n", resultat_division);
