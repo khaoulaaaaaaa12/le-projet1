@@ -1,21 +1,16 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -std=c11 -Iinclude
-LDLIBS = -lm
-TARGET = operations
-OBJECTS = src/main.o src/operations.o
-
-.PHONY: all clean
+TARGET = calculatrice
+SRC=src/main.c src/operations.c
+OBJ = $(SRC:.c=.o)
 
 all: $(TARGET)
-
-$(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) -o $@ $(OBJECTS) $(LDLIBS)
-
-src/main.o: src/main.c include/operations.h
-	$(CC) $(CFLAGS) -c $< -o $@
-
-src/operations.o: src/operations.c include/operations.h
-	$(CC) $(CFLAGS) -c $< -o $@
-
+$(TARGET): $(OBJ)
+	$(CC) $(CFLAGS) -o $@ $^
+%.o: %.c
+	$(CC) $(CFLAGS)	-c $<	-o	$@
 clean:
-	$(RM) $(TARGET) $(OBJECTS)
+	  rm -f $(OBJ) $(TARGET)
+run: $(TARGET)
+	   ./$(TARGET)
+	  .PHONY: all clean run
