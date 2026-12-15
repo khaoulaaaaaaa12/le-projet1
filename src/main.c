@@ -28,7 +28,7 @@ int main(void)
     if (division(a, b, &resultat_division)) {
         afficher_resultat("Division", resultat_division);
     } else {
-        printf(stderr, "Division impossible : division par zéro.\n");
+        fprintf(stderr, "Division impossible : division par zéro.\n");
         return 0;
     }
 
